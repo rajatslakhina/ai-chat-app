@@ -98,6 +98,8 @@ struct AnswerReview: Sendable, Equatable {
     var volumeNote: String?
     /// Set when something the answer says about compose secrets or configs does not hold by plain compose.
     var secretNote: String?
+    /// Set when something the answer says compose profiles start does not hold on the chat's compose file.
+    var profileNote: String?
 }
 
 /// Runs everything that happens after the model answers.
@@ -215,8 +217,9 @@ actor PostModelPipeline {
         let healthChecked = await Self.checkHealthchecks(commanded, messages: messages, trace: &trace)
         let volumeChecked = await Self.checkVolumes(healthChecked, messages: messages, trace: &trace)
         let secretChecked = await Self.checkSecrets(volumeChecked, messages: messages, trace: &trace)
+        let profileChecked = await Self.checkProfiles(secretChecked, messages: messages, trace: &trace)
         await label(trace: &trace)
-        return secretChecked
+        return profileChecked
     }
 
     private func verify(

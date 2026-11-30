@@ -107,6 +107,9 @@ struct ChatBubble: Identifiable, Equatable, Sendable {
     /// A note from `secretCheck`: things this answer says about compose secrets that plain compose does
     /// not do.
     var secretNote: String?
+    /// A note from `profileCheck`: things this answer says compose profiles start that compose does not
+    /// start.
+    var profileNote: String?
 
     init(
         id: UUID = UUID(),
@@ -169,6 +172,7 @@ extension ChatBubble {
         healthcheckNote = review.healthcheckNote
         volumeNote = review.volumeNote
         secretNote = review.secretNote
+        profileNote = review.profileNote
     }
 
     /// The notes the post-model stages left on this answer, in pipeline order, each with the accessibility
@@ -183,7 +187,8 @@ extension ChatBubble {
             ("ignoreNote", ignoreNote), ("dockerignoreNote", dockerignoreNote),
             ("dockerfileNote", dockerfileNote), ("entrypointNote", entrypointNote),
             ("composeNote", composeNote), ("mergeNote", mergeNote), ("commandNote", commandNote),
-            ("healthcheckNote", healthcheckNote), ("volumeNote", volumeNote), ("secretNote", secretNote)
+            ("healthcheckNote", healthcheckNote), ("volumeNote", volumeNote), ("secretNote", secretNote),
+            ("profileNote", profileNote)
         ]
         return notes.compactMap { identifier, text in text.map { ReviewNote(id: identifier, text: $0) } }
     }

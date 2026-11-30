@@ -372,6 +372,9 @@ packages:
   ComposeSecretClaimKit:
     url: https://github.com/rajatslakhina/compose-secret-claim-kit
     from: 1.0.0
+  ComposeProfileClaimKit:
+    url: https://github.com/rajatslakhina/compose-profile-claim-kit
+    from: 1.0.1
   ComposeVolumeClaimKit:
     url: https://github.com/rajatslakhina/compose-volume-claim-kit
     from: 1.0.1
@@ -671,6 +674,8 @@ targets:
         product: ComposeVolumeClaimKit
       - package: ComposeSecretClaimKit
         product: ComposeSecretClaimKit
+      - package: ComposeProfileClaimKit
+        product: ComposeProfileClaimKit
       - package: DelayCurveKit
         product: DelayCurveShape
       - package: SpotlightRAGKit

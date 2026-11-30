@@ -320,6 +320,10 @@ enum PipelineStage: String, CaseIterable, Sendable, Identifiable {
     /// configs (a secret said to be an environment variable, Swarm said to be needed, a path compose does
     /// not use, `mode` said to restrict a bind-mounted file) holds by what plain `docker compose` does.
     case secretCheck
+    /// See `PostModelPipeline+ProfileCheck.swift`: whether what the answer says compose `profiles` start
+    /// (`--profile x` said to start only `x`, a dependency's profile said to come along, a command compose
+    /// refuses said to work, `--profile a,b` or a flag after `up`) holds on the chat's compose file.
+    case profileCheck
     case metering
     /// See `LiveUsageRecovery.swift`: a call that streamed and never reported its usage, bounded,
     /// held at the upper bound, and settled from OpenRouter's billing record.

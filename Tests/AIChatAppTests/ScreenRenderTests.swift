@@ -569,6 +569,16 @@ struct AnswerRowRenderTests {
         #expect(!bubble.text.contains("Secret check"), "the note is never part of the answer text")
     }
 
+    @Test("a delivered answer with a profile note renders it, in both schemes")
+    func profileNote() {
+        var bubble = ChatBubble(role: .assistant, text: "Run `docker compose --profile debug up` to start `adminer`.")
+        bubble.profileNote = "Profile check: compose refuses that command on this file."
+        let row = BubbleRow(bubble: bubble, actions: BubbleActions())
+        render(row)
+        render(row, scheme: .dark)
+        #expect(!bubble.text.contains("Profile check"), "the note is never part of the answer text")
+    }
+
     @Test("a delivered answer with a healthcheck note renders it, in both schemes")
     func healthcheckNote() {
         var bubble = ChatBubble(role: .assistant, text: "Docker restarts unhealthy containers.")

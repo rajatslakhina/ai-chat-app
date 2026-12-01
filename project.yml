@@ -374,7 +374,10 @@ packages:
     from: 1.0.0
   ComposeProfileClaimKit:
     url: https://github.com/rajatslakhina/compose-profile-claim-kit
-    from: 1.0.1
+    from: 1.0.2
+  ComposeDependsOnClaimKit:
+    url: https://github.com/rajatslakhina/compose-depends-on-claim-kit
+    from: 1.0.0
   ComposeVolumeClaimKit:
     url: https://github.com/rajatslakhina/compose-volume-claim-kit
     from: 1.0.1
@@ -676,6 +679,8 @@ targets:
         product: ComposeSecretClaimKit
       - package: ComposeProfileClaimKit
         product: ComposeProfileClaimKit
+      - package: ComposeDependsOnClaimKit
+        product: ComposeDependsOnClaimKit
       - package: DelayCurveKit
         product: DelayCurveShape
       - package: SpotlightRAGKit

@@ -100,6 +100,9 @@ struct AnswerReview: Sendable, Equatable {
     var secretNote: String?
     /// Set when something the answer says compose profiles start does not hold on the chat's compose file.
     var profileNote: String?
+    /// Set when something the answer says compose `depends_on` does does not hold by compose's rules or the
+    /// chat's compose file.
+    var dependsOnNote: String?
 }
 
 /// Runs everything that happens after the model answers.
@@ -218,8 +221,9 @@ actor PostModelPipeline {
         let volumeChecked = await Self.checkVolumes(healthChecked, messages: messages, trace: &trace)
         let secretChecked = await Self.checkSecrets(volumeChecked, messages: messages, trace: &trace)
         let profileChecked = await Self.checkProfiles(secretChecked, messages: messages, trace: &trace)
+        let dependsOnChecked = await Self.checkDependsOn(profileChecked, messages: messages, trace: &trace)
         await label(trace: &trace)
-        return profileChecked
+        return dependsOnChecked
     }
 
     private func verify(

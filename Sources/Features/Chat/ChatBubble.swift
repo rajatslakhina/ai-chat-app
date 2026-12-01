@@ -110,6 +110,9 @@ struct ChatBubble: Identifiable, Equatable, Sendable {
     /// A note from `profileCheck`: things this answer says compose profiles start that compose does not
     /// start.
     var profileNote: String?
+    /// A note from `dependsOnCheck`: things this answer says compose `depends_on` does that compose does not
+    /// do.
+    var dependsOnNote: String?
 
     init(
         id: UUID = UUID(),
@@ -173,6 +176,7 @@ extension ChatBubble {
         volumeNote = review.volumeNote
         secretNote = review.secretNote
         profileNote = review.profileNote
+        dependsOnNote = review.dependsOnNote
     }
 
     /// The notes the post-model stages left on this answer, in pipeline order, each with the accessibility
@@ -188,7 +192,7 @@ extension ChatBubble {
             ("dockerfileNote", dockerfileNote), ("entrypointNote", entrypointNote),
             ("composeNote", composeNote), ("mergeNote", mergeNote), ("commandNote", commandNote),
             ("healthcheckNote", healthcheckNote), ("volumeNote", volumeNote), ("secretNote", secretNote),
-            ("profileNote", profileNote)
+            ("profileNote", profileNote), ("dependsOnNote", dependsOnNote)
         ]
         return notes.compactMap { identifier, text in text.map { ReviewNote(id: identifier, text: $0) } }
     }

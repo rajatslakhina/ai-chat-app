@@ -324,6 +324,11 @@ enum PipelineStage: String, CaseIterable, Sendable, Identifiable {
     /// (`--profile x` said to start only `x`, a dependency's profile said to come along, a command compose
     /// refuses said to work, `--profile a,b` or a flag after `up`) holds on the chat's compose file.
     case profileCheck
+    /// See `PostModelPipeline+DependsOnCheck.swift`: whether what the answer says compose `depends_on` does
+    /// (`restart: true` said to follow a crash, a condition said to keep watching, a finished job said to be
+    /// skipped, a service said to wait for health it does not wait for, a `depends_on` section compose
+    /// refuses) holds by Docker Compose 2.32.4 and the chat's compose file.
+    case dependsOnCheck
     case metering
     /// See `LiveUsageRecovery.swift`: a call that streamed and never reported its usage, bounded,
     /// held at the upper bound, and settled from OpenRouter's billing record.

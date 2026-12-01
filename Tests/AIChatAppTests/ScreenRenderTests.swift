@@ -579,6 +579,16 @@ struct AnswerRowRenderTests {
         #expect(!bubble.text.contains("Profile check"), "the note is never part of the answer text")
     }
 
+    @Test("a delivered answer with a depends_on note renders it, in both schemes")
+    func dependsOnNote() {
+        var bubble = ChatBubble(role: .assistant, text: "With `restart: true`, Compose restarts `web` when `db` crashes.")
+        bubble.dependsOnNote = "depends_on check: `restart: true` follows only explicit Compose operations."
+        let row = BubbleRow(bubble: bubble, actions: BubbleActions())
+        render(row)
+        render(row, scheme: .dark)
+        #expect(!bubble.text.contains("depends_on check"), "the note is never part of the answer text")
+    }
+
     @Test("a delivered answer with a healthcheck note renders it, in both schemes")
     func healthcheckNote() {
         var bubble = ChatBubble(role: .assistant, text: "Docker restarts unhealthy containers.")

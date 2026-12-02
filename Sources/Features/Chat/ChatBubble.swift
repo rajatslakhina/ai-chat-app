@@ -113,6 +113,8 @@ struct ChatBubble: Identifiable, Equatable, Sendable {
     /// A note from `dependsOnCheck`: things this answer says compose `depends_on` does that compose does not
     /// do.
     var dependsOnNote: String?
+    /// A note from `restartCheck`: things this answer says about restart policies that Docker does not do.
+    var restartNote: String?
 
     init(
         id: UUID = UUID(),
@@ -177,6 +179,7 @@ extension ChatBubble {
         secretNote = review.secretNote
         profileNote = review.profileNote
         dependsOnNote = review.dependsOnNote
+        restartNote = review.restartNote
     }
 
     /// The notes the post-model stages left on this answer, in pipeline order, each with the accessibility
@@ -192,7 +195,7 @@ extension ChatBubble {
             ("dockerfileNote", dockerfileNote), ("entrypointNote", entrypointNote),
             ("composeNote", composeNote), ("mergeNote", mergeNote), ("commandNote", commandNote),
             ("healthcheckNote", healthcheckNote), ("volumeNote", volumeNote), ("secretNote", secretNote),
-            ("profileNote", profileNote), ("dependsOnNote", dependsOnNote)
+            ("profileNote", profileNote), ("dependsOnNote", dependsOnNote), ("restartNote", restartNote)
         ]
         return notes.compactMap { identifier, text in text.map { ReviewNote(id: identifier, text: $0) } }
     }

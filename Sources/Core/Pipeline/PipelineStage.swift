@@ -329,6 +329,11 @@ enum PipelineStage: String, CaseIterable, Sendable, Identifiable {
     /// skipped, a service said to wait for health it does not wait for, a `depends_on` section compose
     /// refuses) holds by Docker Compose 2.32.4 and the chat's compose file.
     case dependsOnCheck
+    /// See `PostModelPipeline+RestartCheck.swift`: whether what the answer says about restart policies
+    /// (`on-failure` said to restart a clean exit, a manual stop said to be undone, `restart:` said to win
+    /// over `deploy.restart_policy`, a service said to come back when its policy does not bring it back, a
+    /// policy the engine refuses) holds by Docker Compose 2.32.4, Engine 27.4 and the chat's compose file.
+    case restartCheck
     case metering
     /// See `LiveUsageRecovery.swift`: a call that streamed and never reported its usage, bounded,
     /// held at the upper bound, and settled from OpenRouter's billing record.

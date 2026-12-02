@@ -103,6 +103,9 @@ struct AnswerReview: Sendable, Equatable {
     /// Set when something the answer says compose `depends_on` does does not hold by compose's rules or the
     /// chat's compose file.
     var dependsOnNote: String?
+    /// Set when something the answer says about restart policies does not hold by the engine's rules or the
+    /// chat's compose file.
+    var restartNote: String?
 }
 
 /// Runs everything that happens after the model answers.
@@ -222,8 +225,11 @@ actor PostModelPipeline {
         let secretChecked = await Self.checkSecrets(volumeChecked, messages: messages, trace: &trace)
         let profileChecked = await Self.checkProfiles(secretChecked, messages: messages, trace: &trace)
         let dependsOnChecked = await Self.checkDependsOn(profileChecked, messages: messages, trace: &trace)
+        let restartChecked = await Self.checkRestartPolicies(
+            dependsOnChecked, messages: messages, trace: &trace
+        )
         await label(trace: &trace)
-        return dependsOnChecked
+        return restartChecked
     }
 
     private func verify(

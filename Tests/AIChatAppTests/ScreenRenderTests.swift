@@ -589,6 +589,16 @@ struct AnswerRowRenderTests {
         #expect(!bubble.text.contains("depends_on check"), "the note is never part of the answer text")
     }
 
+    @Test("a delivered answer with a restart note renders it, in both schemes")
+    func restartNote() {
+        var bubble = ChatBubble(role: .assistant, text: "`on-failure` restarts a container that exits with code 0.")
+        bubble.restartNote = "Restart check: `on-failure` restarts a container only when it exits with a non-zero code."
+        let row = BubbleRow(bubble: bubble, actions: BubbleActions())
+        render(row)
+        render(row, scheme: .dark)
+        #expect(!bubble.text.contains("Restart check"), "the note is never part of the answer text")
+    }
+
     @Test("a delivered answer with a healthcheck note renders it, in both schemes")
     func healthcheckNote() {
         var bubble = ChatBubble(role: .assistant, text: "Docker restarts unhealthy containers.")

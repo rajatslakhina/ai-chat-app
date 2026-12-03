@@ -381,6 +381,9 @@ packages:
   ComposeRestartClaimKit:
     url: https://github.com/rajatslakhina/compose-restart-claim-kit
     from: 1.0.0
+  ComposeStopClaimKit:
+    url: https://github.com/rajatslakhina/compose-stop-claim-kit
+    from: 1.0.0
   ComposeVolumeClaimKit:
     url: https://github.com/rajatslakhina/compose-volume-claim-kit
     from: 1.0.1
@@ -686,6 +689,8 @@ targets:
         product: ComposeDependsOnClaimKit
       - package: ComposeRestartClaimKit
         product: ComposeRestartClaimKit
+      - package: ComposeStopClaimKit
+        product: ComposeStopClaimKit
       - package: DelayCurveKit
         product: DelayCurveShape
       - package: SpotlightRAGKit

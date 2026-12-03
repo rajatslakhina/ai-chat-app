@@ -334,6 +334,12 @@ enum PipelineStage: String, CaseIterable, Sendable, Identifiable {
     /// over `deploy.restart_policy`, a service said to come back when its policy does not bring it back, a
     /// policy the engine refuses) holds by Docker Compose 2.32.4, Engine 27.4 and the chat's compose file.
     case restartCheck
+    /// See `PostModelPipeline+StopCheck.swift`: whether what the answer says about stopping containers
+    /// (`docker stop` said to kill at once, `docker kill` said to be graceful, a default other than 10
+    /// seconds, `stop_grace_period` said to beat `-t`, PID 1 said to die on an unhandled SIGTERM, a service
+    /// said to get another grace period or signal than its file gives, a stop setting compose refuses) holds
+    /// by Docker Compose 2.32.4, Engine 27.4 and the chat's compose file.
+    case stopCheck
     case metering
     /// See `LiveUsageRecovery.swift`: a call that streamed and never reported its usage, bounded,
     /// held at the upper bound, and settled from OpenRouter's billing record.

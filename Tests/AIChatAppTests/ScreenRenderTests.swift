@@ -599,6 +599,16 @@ struct AnswerRowRenderTests {
         #expect(!bubble.text.contains("Restart check"), "the note is never part of the answer text")
     }
 
+    @Test("a delivered answer with a stop note renders it, in both schemes")
+    func stopNote() {
+        var bubble = ChatBubble(role: .assistant, text: "`docker compose down` kills the containers immediately.")
+        bubble.stopNote = "Stop check: `docker compose down` sends the stop signal first and SIGKILL only later."
+        let row = BubbleRow(bubble: bubble, actions: BubbleActions())
+        render(row)
+        render(row, scheme: .dark)
+        #expect(!bubble.text.contains("Stop check"), "the note is never part of the answer text")
+    }
+
     @Test("a delivered answer with a healthcheck note renders it, in both schemes")
     func healthcheckNote() {
         var bubble = ChatBubble(role: .assistant, text: "Docker restarts unhealthy containers.")

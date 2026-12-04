@@ -340,6 +340,11 @@ enum PipelineStage: String, CaseIterable, Sendable, Identifiable {
     /// said to get another grace period or signal than its file gives, a stop setting compose refuses) holds
     /// by Docker Compose 2.32.4, Engine 27.4 and the chat's compose file.
     case stopCheck
+    /// See `PostModelPipeline+NetworkCheck.swift`: whether what the answer says about which Compose
+    /// services reach which (routing between networks, `depends_on` as a connection, a service that left
+    /// `default`, `internal: true`, external networks, `network_mode`) holds by Docker Compose 2.32.4,
+    /// Engine 27.4 and the chat's file.
+    case networkCheck
     case metering
     /// See `LiveUsageRecovery.swift`: a call that streamed and never reported its usage, bounded,
     /// held at the upper bound, and settled from OpenRouter's billing record.

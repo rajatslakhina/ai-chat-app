@@ -109,6 +109,8 @@ struct AnswerReview: Sendable, Equatable {
     /// Set when something the answer says about stopping containers does not hold by the engine's rules or
     /// the chat's compose file.
     var stopNote: String?
+    /// Set when what the answer says about Compose networking does not hold by the engine or the chat's file.
+    var networkNote: String?
 }
 
 /// Runs everything that happens after the model answers.
@@ -232,8 +234,9 @@ actor PostModelPipeline {
             dependsOnChecked, messages: messages, trace: &trace
         )
         let stopChecked = await Self.checkStops(restartChecked, messages: messages, trace: &trace)
+        let networkChecked = await Self.checkNetworks(stopChecked, messages: messages, trace: &trace)
         await label(trace: &trace)
-        return stopChecked
+        return networkChecked
     }
 
     private func verify(

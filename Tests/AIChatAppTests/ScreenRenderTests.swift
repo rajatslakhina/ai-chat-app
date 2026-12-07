@@ -599,6 +599,16 @@ struct AnswerRowRenderTests {
         #expect(!bubble.text.contains("Restart check"), "the note is never part of the answer text")
     }
 
+    @Test("a delivered answer with a port note renders it, in both schemes")
+    func publishNote() {
+        var bubble = ChatBubble(role: .assistant, text: "`docker compose run web` publishes the service's ports.")
+        bubble.publishNote = "Port check: `docker compose run` does not publish the service's `ports:`."
+        let row = BubbleRow(bubble: bubble, actions: BubbleActions())
+        render(row)
+        render(row, scheme: .dark)
+        #expect(!bubble.text.contains("Port check"), "the note is never part of the answer text")
+    }
+
     @Test("a delivered answer with a network note renders it, in both schemes")
     func networkNote() {
         var bubble = ChatBubble(role: .assistant, text: "`depends_on` lets `web` reach `db` across networks.")

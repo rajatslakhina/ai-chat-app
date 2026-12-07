@@ -345,6 +345,10 @@ enum PipelineStage: String, CaseIterable, Sendable, Identifiable {
     /// `default`, `internal: true`, external networks, `network_mode`) holds by Docker Compose 2.32.4,
     /// Engine 27.4 and the chat's file.
     case networkCheck
+    /// See `PostModelPipeline+PublishCheck.swift`: whether what the answer says about publishing ports
+    /// (container-only entries, `docker compose run`, replicas on one host port, the bind address,
+    /// protocols, `restart` after an edit) holds by Docker Compose 2.32.4 and Engine 27.4.
+    case publishCheck
     case metering
     /// See `LiveUsageRecovery.swift`: a call that streamed and never reported its usage, bounded,
     /// held at the upper bound, and settled from OpenRouter's billing record.

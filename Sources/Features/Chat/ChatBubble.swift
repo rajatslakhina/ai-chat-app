@@ -121,6 +121,8 @@ struct ChatBubble: Identifiable, Equatable, Sendable {
     var networkNote: String?
     /// A note from `publishCheck`: things this answer says about publishing ports that Docker does not do.
     var publishNote: String?
+    /// A note from `buildCheck`: things this answer says about building images that Compose does not do.
+    var buildNote: String?
 
     init(
         id: UUID = UUID(),
@@ -189,6 +191,7 @@ extension ChatBubble {
         stopNote = review.stopNote
         networkNote = review.networkNote
         publishNote = review.publishNote
+        buildNote = review.buildNote
     }
 
     /// The notes the post-model stages left on this answer, in pipeline order, each with the accessibility
@@ -205,7 +208,8 @@ extension ChatBubble {
             ("composeNote", composeNote), ("mergeNote", mergeNote), ("commandNote", commandNote),
             ("healthcheckNote", healthcheckNote), ("volumeNote", volumeNote), ("secretNote", secretNote),
             ("profileNote", profileNote), ("dependsOnNote", dependsOnNote), ("restartNote", restartNote),
-            ("stopNote", stopNote), ("networkNote", networkNote), ("publishNote", publishNote)
+            ("stopNote", stopNote), ("networkNote", networkNote), ("publishNote", publishNote),
+            ("buildNote", buildNote)
         ]
         return notes.compactMap { identifier, text in text.map { ReviewNote(id: identifier, text: $0) } }
     }

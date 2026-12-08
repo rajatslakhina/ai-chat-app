@@ -117,24 +117,9 @@ actor PostModelPipeline {
         let ranged = await Self.checkRanges(queried, messages: messages, trace: &trace)
         let ignored = await Self.checkIgnoreRules(ranged, messages: messages, trace: &trace)
         let contexted = await Self.checkDockerignoreRules(ignored, messages: messages, trace: &trace)
-        let built = await Self.checkDockerfile(contexted, messages: messages, trace: &trace)
-        let started = await Self.checkEntrypoints(built, messages: messages, trace: &trace)
-        let composed = await Self.checkCompose(started, messages: messages, trace: &trace)
-        let merged = await Self.checkComposeMerge(composed, messages: messages, trace: &trace)
-        let commanded = await Self.checkComposeCommands(merged, messages: messages, trace: &trace)
-        let healthChecked = await Self.checkHealthchecks(commanded, messages: messages, trace: &trace)
-        let volumeChecked = await Self.checkVolumes(healthChecked, messages: messages, trace: &trace)
-        let secretChecked = await Self.checkSecrets(volumeChecked, messages: messages, trace: &trace)
-        let profileChecked = await Self.checkProfiles(secretChecked, messages: messages, trace: &trace)
-        let dependsOnChecked = await Self.checkDependsOn(profileChecked, messages: messages, trace: &trace)
-        let restartChecked = await Self.checkRestartPolicies(
-            dependsOnChecked, messages: messages, trace: &trace
-        )
-        let stopChecked = await Self.checkStops(restartChecked, messages: messages, trace: &trace)
-        let networkChecked = await Self.checkNetworks(stopChecked, messages: messages, trace: &trace)
-        let publishChecked = await Self.checkPublishing(networkChecked, messages: messages, trace: &trace)
+        let containerChecked = await Self.checkContainers(contexted, messages: messages, trace: &trace)
         await label(trace: &trace)
-        return publishChecked
+        return containerChecked
     }
 
     private func verify(

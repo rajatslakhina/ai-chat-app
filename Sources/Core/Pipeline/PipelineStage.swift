@@ -349,6 +349,11 @@ enum PipelineStage: String, CaseIterable, Sendable, Identifiable {
     /// (container-only entries, `docker compose run`, replicas on one host port, the bind address,
     /// protocols, `restart` after an edit) holds by Docker Compose 2.32.4 and Engine 27.4.
     case publishCheck
+    /// See `PostModelPipeline+BuildCheck.swift`: whether what the answer says about building images
+    /// with Compose (build args against runtime environment, when `up` rebuilds, `restart`, the
+    /// `dockerfile:` path, `COPY` and the context, `image:` with `build:`) holds by Docker Compose 2.32.4
+    /// with both builders.
+    case buildCheck
     case metering
     /// See `LiveUsageRecovery.swift`: a call that streamed and never reported its usage, bounded,
     /// held at the upper bound, and settled from OpenRouter's billing record.

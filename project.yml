@@ -390,6 +390,9 @@ packages:
   ComposePublishClaimKit:
     url: https://github.com/rajatslakhina/compose-publish-claim-kit
     from: 1.0.0
+  ComposeBuildClaimKit:
+    url: https://github.com/rajatslakhina/compose-build-claim-kit
+    from: 1.0.0
   ComposeVolumeClaimKit:
     url: https://github.com/rajatslakhina/compose-volume-claim-kit
     from: 1.0.1
@@ -701,6 +704,8 @@ targets:
         product: ComposeNetworkClaimKit
       - package: ComposePublishClaimKit
         product: ComposePublishClaimKit
+      - package: ComposeBuildClaimKit
+        product: ComposeBuildClaimKit
       - package: DelayCurveKit
         product: DelayCurveShape
       - package: SpotlightRAGKit

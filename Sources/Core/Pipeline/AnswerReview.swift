@@ -103,4 +103,6 @@ struct AnswerReview: Sendable, Equatable {
     var networkNote: String?
     /// Set when what the answer says about publishing ports does not hold by the engine or compose.
     var publishNote: String?
+    /// Set when what the answer says about building images with Compose does not hold by compose.
+    var buildNote: String?
 }

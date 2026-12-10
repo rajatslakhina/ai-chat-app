@@ -234,8 +234,9 @@ Per file, from the full run: `PostModelPipeline+RegexCheck.swift` 100.00% (23/23
 line syntax, for the parser that reads the file. Compose reads the project `.env`, `env_file:` and
 `docker compose --env-file` one way: quotes removed, ` # comments` after a space dropped, `export` accepted, `${NAME}`
 substituted from keys above the line and the host, a quote that never closes refused. `docker run --env-file` (and
-`env_file:` with `format: raw`) keeps everything after the first `=` and refuses `export`. Settled against 83 files run
-through all three entry points with a real container reading its environment.
+`env_file:` with `format: raw`) keeps everything after the first `=` and refuses `export`. Settled against 70 files run
+through `.env`, `env_file:` and `docker run --env-file`, plus 13 `format: raw` files, with a real container
+reading its environment.
 
 - **After `buildCheck`, on the text the user will see.** Nothing is read in a turn without both a Docker marker and an
   env-file marker; Node `dotenv`, python-dotenv, Vite, direnv, systemd, `kubectl` and Xcode `.xcconfig` close the

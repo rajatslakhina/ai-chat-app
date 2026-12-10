@@ -105,4 +105,6 @@ struct AnswerReview: Sendable, Equatable {
     var publishNote: String?
     /// Set when what the answer says about building images with Compose does not hold by compose.
     var buildNote: String?
+    /// Set when what the answer says about env-file syntax does not hold for the parser that reads the file.
+    var envFileNote: String?
 }

@@ -619,6 +619,16 @@ struct AnswerRowRenderTests {
         #expect(!bubble.text.contains("Build check"), "the note is never part of the answer text")
     }
 
+    @Test("a delivered answer with an env-file note renders it, in both schemes")
+    func envFileNote() {
+        var bubble = ChatBubble(role: .assistant, text: "`docker run --env-file` strips the quotes.")
+        bubble.envFileNote = "Env-file check: `docker run --env-file` keeps quotes as part of the value."
+        let row = BubbleRow(bubble: bubble, actions: BubbleActions())
+        render(row)
+        render(row, scheme: .dark)
+        #expect(!bubble.text.contains("Env-file check"), "the note is never part of the answer text")
+    }
+
     @Test("a delivered answer with a network note renders it, in both schemes")
     func networkNote() {
         var bubble = ChatBubble(role: .assistant, text: "`depends_on` lets `web` reach `db` across networks.")

@@ -107,4 +107,6 @@ struct AnswerReview: Sendable, Equatable {
     var buildNote: String?
     /// Set when what the answer says about env-file syntax does not hold for the parser that reads the file.
     var envFileNote: String?
+    /// Set when what the answer says about how Compose finds and names a project does not hold.
+    var projectNote: String?
 }

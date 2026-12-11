@@ -358,6 +358,10 @@ enum PipelineStage: String, CaseIterable, Sendable, Identifiable {
     /// (quotes, ` # comments`, `export`, `${NAME}`, values of a shown file) holds for the parser that reads
     /// it: Compose's (`.env`, `env_file:`) or `docker run --env-file`'s, measured on Compose 2.32.4.
     case envFileCheck
+    /// See `PostModelPipeline+ProjectCheck.swift`: whether what the answer says about how Compose finds and
+    /// names a project (where the name comes from and which source wins, refused against normalised names,
+    /// which file is found, where `.env` is read, `COMPOSE_FILE`, container names) holds by Compose 2.32.4.
+    case projectCheck
     case metering
     /// See `LiveUsageRecovery.swift`: a call that streamed and never reported its usage, bounded,
     /// held at the upper bound, and settled from OpenRouter's billing record.

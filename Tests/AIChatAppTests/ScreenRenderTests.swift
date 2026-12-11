@@ -629,6 +629,16 @@ struct AnswerRowRenderTests {
         #expect(!bubble.text.contains("Env-file check"), "the note is never part of the answer text")
     }
 
+    @Test("a delivered answer with a project note renders it, in both schemes")
+    func projectNote() {
+        var bubble = ChatBubble(role: .assistant, text: "`-p Shop` works: Compose lowercases it.")
+        bubble.projectNote = "Project check: `Shop` is refused: `-p` takes only lowercase letters."
+        let row = BubbleRow(bubble: bubble, actions: BubbleActions())
+        render(row)
+        render(row, scheme: .dark)
+        #expect(!bubble.text.contains("Project check"), "the note is never part of the answer text")
+    }
+
     @Test("a delivered answer with a network note renders it, in both schemes")
     func networkNote() {
         var bubble = ChatBubble(role: .assistant, text: "`depends_on` lets `web` reach `db` across networks.")

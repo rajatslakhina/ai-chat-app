@@ -125,6 +125,8 @@ struct ChatBubble: Identifiable, Equatable, Sendable {
     var buildNote: String?
     /// A note from `envFileCheck`: things this answer says about env-file syntax that the parser does not do.
     var envFileNote: String?
+    /// A note from `projectCheck`: what this answer says about Compose project names that does not hold.
+    var projectNote: String?
 
     init(
         id: UUID = UUID(),
@@ -195,6 +197,7 @@ extension ChatBubble {
         publishNote = review.publishNote
         buildNote = review.buildNote
         envFileNote = review.envFileNote
+        projectNote = review.projectNote
     }
 
     /// The notes the post-model stages left on this answer, in pipeline order, each with the accessibility
@@ -212,7 +215,7 @@ extension ChatBubble {
             ("healthcheckNote", healthcheckNote), ("volumeNote", volumeNote), ("secretNote", secretNote),
             ("profileNote", profileNote), ("dependsOnNote", dependsOnNote), ("restartNote", restartNote),
             ("stopNote", stopNote), ("networkNote", networkNote), ("publishNote", publishNote),
-            ("buildNote", buildNote), ("envFileNote", envFileNote)
+            ("buildNote", buildNote), ("envFileNote", envFileNote), ("projectNote", projectNote)
         ]
         return notes.compactMap { identifier, text in text.map { ReviewNote(id: identifier, text: $0) } }
     }

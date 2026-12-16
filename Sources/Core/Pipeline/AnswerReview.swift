@@ -109,4 +109,6 @@ struct AnswerReview: Sendable, Equatable {
     var envFileNote: String?
     /// Set when what the answer says about how Compose finds and names a project does not hold.
     var projectNote: String?
+    /// Set when what the answer says about Compose's `include:` does not hold.
+    var includeNote: String?
 }

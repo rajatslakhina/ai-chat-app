@@ -639,6 +639,16 @@ struct AnswerRowRenderTests {
         #expect(!bubble.text.contains("Project check"), "the note is never part of the answer text")
     }
 
+    @Test("a delivered answer with an include note renders it, in both schemes")
+    func includeNote() {
+        var bubble = ChatBubble(role: .assistant, text: "Redefine `api` in the root file; it takes precedence.")
+        bubble.includeNote = "Include check: a redefined included service stops Compose with a conflict."
+        let row = BubbleRow(bubble: bubble, actions: BubbleActions())
+        render(row)
+        render(row, scheme: .dark)
+        #expect(!bubble.text.contains("Include check"), "the note is never part of the answer text")
+    }
+
     @Test("a delivered answer with a network note renders it, in both schemes")
     func networkNote() {
         var bubble = ChatBubble(role: .assistant, text: "`depends_on` lets `web` reach `db` across networks.")

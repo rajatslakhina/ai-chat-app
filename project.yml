@@ -399,6 +399,9 @@ packages:
   ComposeProjectClaimKit:
     url: https://github.com/rajatslakhina/compose-project-claim-kit
     from: 1.0.0
+  ComposeIncludeClaimKit:
+    url: https://github.com/rajatslakhina/compose-include-claim-kit
+    from: 1.0.2
   ComposeVolumeClaimKit:
     url: https://github.com/rajatslakhina/compose-volume-claim-kit
     from: 1.0.1
@@ -716,6 +719,8 @@ targets:
         product: EnvFileClaimKit
       - package: ComposeProjectClaimKit
         product: ComposeProjectClaimKit
+      - package: ComposeIncludeClaimKit
+        product: ComposeIncludeClaimKit
       - package: DelayCurveKit
         product: DelayCurveShape
       - package: SpotlightRAGKit

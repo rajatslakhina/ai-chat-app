@@ -362,6 +362,10 @@ enum PipelineStage: String, CaseIterable, Sendable, Identifiable {
     /// names a project (where the name comes from and which source wins, refused against normalised names,
     /// which file is found, where `.env` is read, `COMPOSE_FILE`, container names) holds by Compose 2.32.4.
     case projectCheck
+    /// See `PostModelPipeline+IncludeCheck.swift`: whether what the answer says about Compose's top-level
+    /// `include:` (redefinitions that conflict, relative paths, the included `.env`, `env_file:`, missing
+    /// files, ignored keys) holds by Compose 2.32.4.
+    case includeCheck
     case metering
     /// See `LiveUsageRecovery.swift`: a call that streamed and never reported its usage, bounded,
     /// held at the upper bound, and settled from OpenRouter's billing record.

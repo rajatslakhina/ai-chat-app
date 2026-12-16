@@ -59,9 +59,9 @@ struct PipelineStageTests {
             "ComposeCommandClaimKit", "HealthcheckClaimKit", "ComposeVolumeClaimKit", "ComposeSecretClaimKit",
             "ComposeProfileClaimKit", "ComposeDependsOnClaimKit", "ComposeRestartClaimKit", "ComposeStopClaimKit",
             "ComposeNetworkClaimKit", "ComposePublishClaimKit", "ComposeBuildClaimKit", "EnvFileClaimKit",
-            "ComposeProjectClaimKit"
+            "ComposeProjectClaimKit", "ComposeIncludeClaimKit"
         ]
-        #expect(expected.count == 127)
+        #expect(expected.count == 128)
         let missing = expected.subtracting(packages)
         let unexpected = packages.subtracting(expected)
         #expect(packages == expected, "missing: \(missing); unexpected: \(unexpected)")

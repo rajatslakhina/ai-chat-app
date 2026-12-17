@@ -27,6 +27,7 @@ extension PostModelPipeline {
         let buildChecked = await checkBuilds(publishChecked, messages: messages, trace: &trace)
         let envFileChecked = await checkEnvFiles(buildChecked, messages: messages, trace: &trace)
         let projectChecked = await checkProjects(envFileChecked, messages: messages, trace: &trace)
-        return await checkIncludes(projectChecked, messages: messages, trace: &trace)
+        let includeChecked = await checkIncludes(projectChecked, messages: messages, trace: &trace)
+        return await checkExtends(includeChecked, messages: messages, trace: &trace)
     }
 }

@@ -649,6 +649,16 @@ struct AnswerRowRenderTests {
         #expect(!bubble.text.contains("Include check"), "the note is never part of the answer text")
     }
 
+    @Test("a delivered answer with an extends note renders it, in both schemes")
+    func extendsNote() {
+        var bubble = ChatBubble(role: .assistant, text: "`api` inherits `depends_on` from the base service.")
+        bubble.extendsNote = "Extends check: `depends_on` is not inherited through `extends`."
+        let row = BubbleRow(bubble: bubble, actions: BubbleActions())
+        render(row)
+        render(row, scheme: .dark)
+        #expect(!bubble.text.contains("Extends check"), "the note is never part of the answer text")
+    }
+
     @Test("a delivered answer with a network note renders it, in both schemes")
     func networkNote() {
         var bubble = ChatBubble(role: .assistant, text: "`depends_on` lets `web` reach `db` across networks.")

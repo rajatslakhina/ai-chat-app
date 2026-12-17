@@ -111,4 +111,6 @@ struct AnswerReview: Sendable, Equatable {
     var projectNote: String?
     /// Set when what the answer says about Compose's `include:` does not hold.
     var includeNote: String?
+    /// Set when what the answer says about a Compose service's `extends:` does not hold.
+    var extendsNote: String?
 }

@@ -366,6 +366,10 @@ enum PipelineStage: String, CaseIterable, Sendable, Identifiable {
     /// `include:` (redefinitions that conflict, relative paths, the included `.env`, `env_file:`, missing
     /// files, ignored keys) holds by Compose 2.32.4.
     case includeCheck
+    /// See `PostModelPipeline+ExtendsCheck.swift`: whether what the answer says about a Compose service's
+    /// `extends:` (what is inherited and merged, base files, `.env`, override files, `-f`) holds by Compose
+    /// 2.32.4.
+    case extendsCheck
     case metering
     /// See `LiveUsageRecovery.swift`: a call that streamed and never reported its usage, bounded,
     /// held at the upper bound, and settled from OpenRouter's billing record.

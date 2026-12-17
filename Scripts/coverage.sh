@@ -19,7 +19,7 @@ if [ "${SKIP_TEST_RUN:-0}" != "1" ]; then
   xcodebuild \
     -project AIChatApp.xcodeproj \
     -scheme AIChatApp \
-    -destination 'platform=iOS Simulator,name=iPhone 17 Pro' \
+    -destination 'platform=iOS Simulator,name=iPhone 17 Pro,OS=27.2' \
     -derivedDataPath "$DD" \
     -skipMacroValidation \
     -enableCodeCoverage YES \

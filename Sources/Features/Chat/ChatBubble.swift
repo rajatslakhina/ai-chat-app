@@ -129,6 +129,8 @@ struct ChatBubble: Identifiable, Equatable, Sendable {
     var projectNote: String?
     /// A note from `includeCheck`: what this answer says about Compose's `include:` that does not hold.
     var includeNote: String?
+    /// A note from `extendsCheck`: what this answer says about Compose's `extends:` that does not hold.
+    var extendsNote: String?
 
     init(
         id: UUID = UUID(),
@@ -201,6 +203,7 @@ extension ChatBubble {
         envFileNote = review.envFileNote
         projectNote = review.projectNote
         includeNote = review.includeNote
+        extendsNote = review.extendsNote
     }
 
     /// The notes the post-model stages left on this answer, in pipeline order, each with the accessibility
@@ -219,7 +222,7 @@ extension ChatBubble {
             ("profileNote", profileNote), ("dependsOnNote", dependsOnNote), ("restartNote", restartNote),
             ("stopNote", stopNote), ("networkNote", networkNote), ("publishNote", publishNote),
             ("buildNote", buildNote), ("envFileNote", envFileNote), ("projectNote", projectNote),
-            ("includeNote", includeNote)
+            ("includeNote", includeNote), ("extendsNote", extendsNote)
         ]
         return notes.compactMap { identifier, text in text.map { ReviewNote(id: identifier, text: $0) } }
     }

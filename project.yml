@@ -407,7 +407,7 @@ packages:
     from: 1.0.0
   ComposeResourcesClaimKit:
     url: https://github.com/rajatslakhina/compose-resources-claim-kit
-    from: 1.0.0
+    from: 1.0.1
   ComposeVolumeClaimKit:
     url: https://github.com/rajatslakhina/compose-volume-claim-kit
     from: 1.0.1

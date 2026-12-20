@@ -105,7 +105,7 @@ struct ResourcesCheckStageTests {
         if case .ran? = trace.outcome(for: .resourcesCheck) {} else { Issue.record("expected the stage to run") }
     }
 
-    @Test("Kubernetes, ECS, the JVM, Swarm placement, ulimits and later turns in other topics stay quiet")
+    @Test("Kubernetes, ECS, the JVM, Swarm placement, ulimits, deploy jobs, history and other keys stay quiet")
     func otherTopicsAreQuiet() async {
         let answers = [
             ("Kubernetes accepts `512Mi` and `500m` CPU, and a pod over its memory limit is OOMKilled.",
@@ -115,6 +115,12 @@ struct ResourcesCheckStageTests {
             ("Set `-Xmx` below the container's memory limit; the JVM reads the cgroup limit.", "JVM heap in Docker?"),
             ("Deploy keys like `placement` are ignored by `docker compose up`.", "Swarm placement with Compose?"),
             ("`ulimits: nofile: 65536` raises the open-file limit for the container.", "Compose ulimits?"),
+            // Found after 1.0.0: a deploy job, history, and a short reply to a question about another key.
+            ("The deploy didn't work because the container ran out of memory.", "Why did my deploy fail?"),
+            ("Before Compose V2, `deploy.resources` was ignored by `docker-compose up`.",
+             "Does docker compose apply deploy limits?"),
+            ("Yes, it is ignored after a manual stop.",
+             "I set `mem_limit: 512m`. Is `restart: always` ignored after a manual stop?"),
             ("The capital of France is Paris.", "A question")
         ]
         for (answer, asked) in answers {

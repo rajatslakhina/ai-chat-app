@@ -251,6 +251,11 @@ checked it (differing twins, unreadable values, swap and reservation bounds, dev
   YAML, unit and arithmetic) flag none of the new kit's 120 correct blind answers, and the kit flags none of the 2073
   answers in their blind sets. A stage test asserts the scenario's wrong answer (deploy limits said to need Swarm, a
   memory limit said to turn swap off) gets only `resourcesNote` in the full pipeline (130 stages).
+- **1.0.1, the same evening.** A probe of the kit's 1.0.0 with ordinary Docker talk flagged 7 of 13 correct answers
+  (a deploy job that ran out of memory, "before Compose V2 ... was ignored", "Yes, it is ignored" to a question that
+  set `mem_limit` but asked about `restart`). In this app each would have been a wrong note under a correct answer.
+  `project.yml` now asks for `from: 1.0.1`, and three of those sentences joined the stage test's quiet list. The full
+  gate on 1.0.1: 1584 tests in 239 suites, 24/24 UI tests, coverage 97.67% (17325/17738), unchanged.
 - **Stage table.** `PipelineStage.resourcesCheck` maps to `ComposeResourcesClaimKit`, title "Compose resources"; the
   stage-table test is at 130 packages. One entry in `ChatBubble.reviewNotes`; the stage joins the `checkContainers`
   chain, so `PostModelPipeline`'s actor body does not grow.

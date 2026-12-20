@@ -405,6 +405,9 @@ packages:
   ComposeExtendsClaimKit:
     url: https://github.com/rajatslakhina/compose-extends-claim-kit
     from: 1.0.0
+  ComposeResourcesClaimKit:
+    url: https://github.com/rajatslakhina/compose-resources-claim-kit
+    from: 1.0.0
   ComposeVolumeClaimKit:
     url: https://github.com/rajatslakhina/compose-volume-claim-kit
     from: 1.0.1
@@ -726,6 +729,8 @@ targets:
         product: ComposeIncludeClaimKit
       - package: ComposeExtendsClaimKit
         product: ComposeExtendsClaimKit
+      - package: ComposeResourcesClaimKit
+        product: ComposeResourcesClaimKit
       - package: DelayCurveKit
         product: DelayCurveShape
       - package: SpotlightRAGKit

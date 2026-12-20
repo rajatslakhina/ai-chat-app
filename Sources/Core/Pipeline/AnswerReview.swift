@@ -113,4 +113,6 @@ struct AnswerReview: Sendable, Equatable {
     var includeNote: String?
     /// Set when what the answer says about a Compose service's `extends:` does not hold.
     var extendsNote: String?
+    /// Set when what the answer says about a Compose service's resource limits does not hold.
+    var resourcesNote: String?
 }

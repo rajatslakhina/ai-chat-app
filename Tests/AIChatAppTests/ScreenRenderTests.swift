@@ -659,6 +659,16 @@ struct AnswerRowRenderTests {
         #expect(!bubble.text.contains("Extends check"), "the note is never part of the answer text")
     }
 
+    @Test("a delivered answer with a resources note renders it, in both schemes")
+    func resourcesNote() {
+        var bubble = ChatBubble(role: .assistant, text: "`docker compose up` ignores `deploy.resources.limits`.")
+        bubble.resourcesNote = "Resources check: plain `docker compose up` applies `deploy.resources.limits`."
+        let row = BubbleRow(bubble: bubble, actions: BubbleActions())
+        render(row)
+        render(row, scheme: .dark)
+        #expect(!bubble.text.contains("Resources check"), "the note is never part of the answer text")
+    }
+
     @Test("a delivered answer with a network note renders it, in both schemes")
     func networkNote() {
         var bubble = ChatBubble(role: .assistant, text: "`depends_on` lets `web` reach `db` across networks.")

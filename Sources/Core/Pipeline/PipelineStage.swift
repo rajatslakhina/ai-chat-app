@@ -374,6 +374,10 @@ enum PipelineStage: String, CaseIterable, Sendable, Identifiable {
     /// resource limits (`deploy.resources` without Swarm, both forms set, reservations, swap, units, `cpus`,
     /// `cpu_shares`, OOM kills, GPUs) holds by Compose 2.32.4 and Engine 27.4.
     case resourcesCheck
+    /// See `PostModelPipeline+LoggingCheck.swift`: whether what the answer says about a Compose service's
+    /// `logging:` block (default rotation, `docker logs` with remote drivers, which drivers take `max-size`,
+    /// quoting, `restart` versus `up -d`) holds by Compose 2.32.4 and Engine 27.4.
+    case loggingCheck
     case metering
     /// See `LiveUsageRecovery.swift`: a call that streamed and never reported its usage, bounded,
     /// held at the upper bound, and settled from OpenRouter's billing record.

@@ -669,6 +669,16 @@ struct AnswerRowRenderTests {
         #expect(!bubble.text.contains("Resources check"), "the note is never part of the answer text")
     }
 
+    @Test("a delivered answer with a logging note renders it, in both schemes")
+    func loggingNote() {
+        var bubble = ChatBubble(role: .assistant, text: "With `gelf`, `docker logs` doesn't work anymore.")
+        bubble.loggingNote = "Logging check: `docker logs` still reads a container that logs to `gelf`."
+        let row = BubbleRow(bubble: bubble, actions: BubbleActions())
+        render(row)
+        render(row, scheme: .dark)
+        #expect(!bubble.text.contains("Logging check"), "the note is never part of the answer text")
+    }
+
     @Test("a delivered answer with a network note renders it, in both schemes")
     func networkNote() {
         var bubble = ChatBubble(role: .assistant, text: "`depends_on` lets `web` reach `db` across networks.")

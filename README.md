@@ -257,6 +257,12 @@ typos, `driver_opts:`, top-level `logging:`).
 - **Plain talk was probed before the tag this time.** ComposeResourcesClaimKit 1.0.0 needed a 1.0.1 the same evening
   because ordinary Docker talk read as claims; this kit's history, CI "deploy"/"logs" and two-topic replies were run
   before 1.0.0, and three of them are in the stage test's quiet list.
+- **1.0.1, the same afternoon.** A probe of the kit's 1.0.0 with true statements from the other side of each fact
+  flagged all eight ("`max-file` works together with `max-size`", "`compress: "true"` works with `max-file: "3"`",
+  "If nothing in `logging:` changed, `docker compose up -d` keeps the same container", ...). In this app each would
+  have been a wrong note under a correct answer. `project.yml` now asks for `from: 1.0.1`, and those three joined the
+  stage test's quiet list. The full gate on 1.0.1 (a private iOS 27.2 `iPhone 17 Pro`, fresh DerivedData): 1592 tests
+  in 240 suites, 24/24 UI tests, coverage 97.68% (17354/17767), unchanged.
 - **Stage table.** `PipelineStage.loggingCheck` maps to `ComposeLoggingClaimKit`, title "Compose logging"; the
   stage-table test is at 131 packages. One entry in `ChatBubble.reviewNotes`; the stage joins the `checkContainers`
   chain, so `PostModelPipeline`'s actor body does not grow.

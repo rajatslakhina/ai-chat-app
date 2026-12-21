@@ -120,6 +120,11 @@ struct LoggingCheckStageTests {
             ("Yes, it restarts the container with the policy it already has.",
              "I set `restart: always` and `max-size: \"10m\"`. Does `docker compose restart` apply the new restart "
                 + "policy?"),
+            // Found after 1.0.0: true statements from the other side of a fact.
+            ("`max-file` works together with `max-size`.", "How do I cap container logs in docker compose?"),
+            ("`compress: \"true\"` works with `max-file: \"3\"`.", "How do I cap container logs in docker compose?"),
+            ("If nothing in `logging:` changed, `docker compose up -d` keeps the same container.",
+             "Does docker compose up -d recreate my container?"),
             ("The capital of France is Paris.", "A question")
         ]
         for (answer, asked) in answers {

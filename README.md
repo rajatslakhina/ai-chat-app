@@ -255,6 +255,12 @@ string, unknown capabilities, `- no-new-privileges: true` as a mapping, misspell
 - **Short replies.** The kit reads a plain "Yes." or "No, it isn't." to a plain yes/no question as the question stated,
   or its opposite; a conditional reply ("Yes, if the binary has file capabilities") or a two-part question is not read.
   Both are in the stage test.
+- **1.0.1, the same evening.** A probe of the kit's 1.0.0 with true sentences behind a lead that negates the setting
+  flagged 8 of 12 ("Without `read_only: true`, `/tmp` is writable.", "If `user:` isn't set, `docker compose exec` runs
+  as root.", "With `privileged: false`, `cap_drop: [ALL]` removes every capability.", ...). In this app each would have
+  been a wrong note under a correct answer. `project.yml` now asks for `from: 1.0.1`, and those three joined the stage
+  test's quiet list. The full gate on 1.0.1 (a second private iOS 27.2 `iPhone 17 Pro`, fresh DerivedData): 1600 tests
+  in 241 suites, 24/24 UI tests, coverage 97.68% (17382/17795), unchanged.
 - **Stage table.** `PipelineStage.hardeningCheck` maps to `ComposeHardeningClaimKit`, title "Compose hardening"; the
   stage-table test is at 132 packages. One entry in `ChatBubble.reviewNotes`; the stage joins the `checkContainers`
   chain, so `PostModelPipeline`'s actor body does not grow.

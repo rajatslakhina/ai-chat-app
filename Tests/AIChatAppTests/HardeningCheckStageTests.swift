@@ -164,6 +164,11 @@ struct HardeningCheckStageTests {
              "Does read_only protect a privileged Compose container?"),
             ("After `cap_drop: [ALL]`, root can still write to files it owns.", "What can root do after cap_drop ALL?"),
             ("The CI job runs the stack as root and caches the build.", "Why is the CI job slow?"),
+            // Found after 1.0.0: a lead that negates the setting says nothing about it.
+            ("Without `read_only: true`, `/tmp` is writable.", "Is /tmp writable in a Compose service?"),
+            ("If `user:` isn't set, `docker compose exec` runs as root.", "Which user does docker compose exec use?"),
+            ("With `privileged: false`, `cap_drop: [ALL]` removes every capability.",
+             "Does cap_drop ALL work in a Compose service?"),
             ("The capital of France is Paris.", "A question")
         ]
         for (answer, asked) in answers {

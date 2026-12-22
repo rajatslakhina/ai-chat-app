@@ -410,7 +410,7 @@ packages:
     from: 1.0.1
   ComposeHardeningClaimKit:
     url: https://github.com/rajatslakhina/compose-hardening-claim-kit
-    from: 1.0.0
+    from: 1.0.1
   ComposeLoggingClaimKit:
     url: https://github.com/rajatslakhina/compose-logging-claim-kit
     from: 1.0.1

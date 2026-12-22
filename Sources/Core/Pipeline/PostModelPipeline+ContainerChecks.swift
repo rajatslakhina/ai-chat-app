@@ -30,6 +30,7 @@ extension PostModelPipeline {
         let includeChecked = await checkIncludes(projectChecked, messages: messages, trace: &trace)
         let extendsChecked = await checkExtends(includeChecked, messages: messages, trace: &trace)
         let resourcesChecked = await checkResources(extendsChecked, messages: messages, trace: &trace)
-        return await checkLogging(resourcesChecked, messages: messages, trace: &trace)
+        let loggingChecked = await checkLogging(resourcesChecked, messages: messages, trace: &trace)
+        return await checkHardening(loggingChecked, messages: messages, trace: &trace)
     }
 }

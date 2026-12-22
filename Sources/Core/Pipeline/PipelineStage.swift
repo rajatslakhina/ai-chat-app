@@ -378,6 +378,10 @@ enum PipelineStage: String, CaseIterable, Sendable, Identifiable {
     /// `logging:` block (default rotation, `docker logs` with remote drivers, which drivers take `max-size`,
     /// quoting, `restart` versus `up -d`) holds by Compose 2.32.4 and Engine 27.4.
     case loggingCheck
+    /// See `PostModelPipeline+HardeningCheck.swift`: whether what the answer says about a Compose service's
+    /// hardening keys (`read_only`, `tmpfs`, `cap_add`/`cap_drop`, `privileged`, `no-new-privileges`, `user`)
+    /// holds by Compose 2.32.4 and Engine 27.4.
+    case hardeningCheck
     case metering
     /// See `LiveUsageRecovery.swift`: a call that streamed and never reported its usage, bounded,
     /// held at the upper bound, and settled from OpenRouter's billing record.

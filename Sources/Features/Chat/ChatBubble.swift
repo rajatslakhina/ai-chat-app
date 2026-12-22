@@ -135,6 +135,8 @@ struct ChatBubble: Identifiable, Equatable, Sendable {
     var resourcesNote: String?
     /// A note from `loggingCheck`: what this answer says about Compose logging that does not hold.
     var loggingNote: String?
+    /// A note from `hardeningCheck`: what this answer says about Compose hardening keys that does not hold.
+    var hardeningNote: String?
 
     init(
         id: UUID = UUID(),
@@ -210,6 +212,7 @@ extension ChatBubble {
         extendsNote = review.extendsNote
         resourcesNote = review.resourcesNote
         loggingNote = review.loggingNote
+        hardeningNote = review.hardeningNote
     }
 
     /// The notes the post-model stages left on this answer, in pipeline order, each with the accessibility
@@ -229,7 +232,7 @@ extension ChatBubble {
             ("stopNote", stopNote), ("networkNote", networkNote), ("publishNote", publishNote),
             ("buildNote", buildNote), ("envFileNote", envFileNote), ("projectNote", projectNote),
             ("includeNote", includeNote), ("extendsNote", extendsNote), ("resourcesNote", resourcesNote),
-            ("loggingNote", loggingNote)
+            ("loggingNote", loggingNote), ("hardeningNote", hardeningNote)
         ]
         return notes.compactMap { identifier, text in text.map { ReviewNote(id: identifier, text: $0) } }
     }

@@ -408,6 +408,9 @@ packages:
   ComposeResourcesClaimKit:
     url: https://github.com/rajatslakhina/compose-resources-claim-kit
     from: 1.0.1
+  ComposeHardeningClaimKit:
+    url: https://github.com/rajatslakhina/compose-hardening-claim-kit
+    from: 1.0.0
   ComposeLoggingClaimKit:
     url: https://github.com/rajatslakhina/compose-logging-claim-kit
     from: 1.0.1
@@ -736,6 +739,8 @@ targets:
         product: ComposeResourcesClaimKit
       - package: ComposeLoggingClaimKit
         product: ComposeLoggingClaimKit
+      - package: ComposeHardeningClaimKit
+        product: ComposeHardeningClaimKit
       - package: DelayCurveKit
         product: DelayCurveShape
       - package: SpotlightRAGKit

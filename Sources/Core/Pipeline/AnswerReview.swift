@@ -119,4 +119,6 @@ struct AnswerReview: Sendable, Equatable {
     var loggingNote: String?
     /// Set when what the answer says about a Compose service's hardening keys does not hold.
     var hardeningNote: String?
+    /// Set when what the answer says about a service's `ulimits`, `sysctls` or `shm_size` does not hold.
+    var kernelNote: String?
 }

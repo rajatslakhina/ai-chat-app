@@ -679,6 +679,16 @@ struct AnswerRowRenderTests {
         #expect(!bubble.text.contains("Logging check"), "the note is never part of the answer text")
     }
 
+    @Test("a delivered answer with a limits-and-sysctls note renders it, in both schemes")
+    func kernelNote() {
+        var bubble = ChatBubble(role: .assistant, text: "`nproc` caps a root service too.")
+        bubble.kernelNote = "Limits check: `nproc` does not limit a service that runs as root."
+        let row = BubbleRow(bubble: bubble, actions: BubbleActions())
+        render(row)
+        render(row, scheme: .dark)
+        #expect(!bubble.text.contains("Limits check"), "the note is never part of the answer text")
+    }
+
     @Test("a delivered answer with a hardening note renders it, in both schemes")
     func hardeningNote() {
         var bubble = ChatBubble(role: .assistant, text: "A non-root user can't bind port 80.")

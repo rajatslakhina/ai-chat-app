@@ -382,6 +382,9 @@ enum PipelineStage: String, CaseIterable, Sendable, Identifiable {
     /// hardening keys (`read_only`, `tmpfs`, `cap_add`/`cap_drop`, `privileged`, `no-new-privileges`, `user`)
     /// holds by Compose 2.32.4 and Engine 27.4.
     case hardeningCheck
+    /// See `PostModelPipeline+KernelCheck.swift`: whether what the answer says about a Compose service's
+    /// `ulimits`, `sysctls` and `shm_size` holds by Compose 2.32.4 and Engine 27.4.
+    case kernelCheck
     case metering
     /// See `LiveUsageRecovery.swift`: a call that streamed and never reported its usage, bounded,
     /// held at the upper bound, and settled from OpenRouter's billing record.

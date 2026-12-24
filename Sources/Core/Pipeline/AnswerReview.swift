@@ -121,4 +121,6 @@ struct AnswerReview: Sendable, Equatable {
     var hardeningNote: String?
     /// Set when what the answer says about a service's `ulimits`, `sysctls` or `shm_size` does not hold.
     var kernelNote: String?
+    /// Set when what the answer says about a service's `pid:`, `ipc:`, `uts:` or `cgroup:` does not hold.
+    var namespaceNote: String?
 }

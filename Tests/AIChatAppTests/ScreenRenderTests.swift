@@ -679,6 +679,16 @@ struct AnswerRowRenderTests {
         #expect(!bubble.text.contains("Logging check"), "the note is never part of the answer text")
     }
 
+    @Test("a delivered answer with a namespace-sharing note renders it, in both schemes")
+    func namespaceNote() {
+        var bubble = ChatBubble(role: .assistant, text: "`pid: \"service:api\"` shares the API's network too.")
+        bubble.namespaceNote = "Namespace check: `pid:` and `ipc: \"service:x\"` share only that namespace."
+        let row = BubbleRow(bubble: bubble, actions: BubbleActions())
+        render(row)
+        render(row, scheme: .dark)
+        #expect(!bubble.text.contains("Namespace check"), "the note is never part of the answer text")
+    }
+
     @Test("a delivered answer with a limits-and-sysctls note renders it, in both schemes")
     func kernelNote() {
         var bubble = ChatBubble(role: .assistant, text: "`nproc` caps a root service too.")

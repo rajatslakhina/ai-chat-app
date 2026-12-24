@@ -139,6 +139,8 @@ struct ChatBubble: Identifiable, Equatable, Sendable {
     var hardeningNote: String?
     /// A note from `kernelCheck`: what this answer says about `ulimits`, `sysctls` or `shm_size`, wrong.
     var kernelNote: String?
+    /// A note from `namespaceCheck`: what this answer says about `pid:`, `ipc:`, `uts:` or `cgroup:`, wrong.
+    var namespaceNote: String?
 
     init(
         id: UUID = UUID(),
@@ -216,6 +218,7 @@ extension ChatBubble {
         loggingNote = review.loggingNote
         hardeningNote = review.hardeningNote
         kernelNote = review.kernelNote
+        namespaceNote = review.namespaceNote
     }
 
     /// The notes the post-model stages left on this answer, in pipeline order, each with the accessibility
@@ -236,7 +239,7 @@ extension ChatBubble {
             ("buildNote", buildNote), ("envFileNote", envFileNote), ("projectNote", projectNote),
             ("includeNote", includeNote), ("extendsNote", extendsNote), ("resourcesNote", resourcesNote),
             ("loggingNote", loggingNote), ("hardeningNote", hardeningNote),
-            ("kernelNote", kernelNote)
+            ("kernelNote", kernelNote), ("namespaceNote", namespaceNote)
         ]
         return notes.compactMap { identifier, text in text.map { ReviewNote(id: identifier, text: $0) } }
     }

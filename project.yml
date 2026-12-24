@@ -414,6 +414,9 @@ packages:
   ComposeKernelClaimKit:
     url: https://github.com/rajatslakhina/compose-kernel-claim-kit
     from: 1.0.0
+  ComposeNamespaceClaimKit:
+    url: https://github.com/rajatslakhina/compose-namespace-claim-kit
+    from: 1.0.0
   ComposeLoggingClaimKit:
     url: https://github.com/rajatslakhina/compose-logging-claim-kit
     from: 1.0.1
@@ -746,6 +749,8 @@ targets:
         product: ComposeHardeningClaimKit
       - package: ComposeKernelClaimKit
         product: ComposeKernelClaimKit
+      - package: ComposeNamespaceClaimKit
+        product: ComposeNamespaceClaimKit
       - package: DelayCurveKit
         product: DelayCurveShape
       - package: SpotlightRAGKit

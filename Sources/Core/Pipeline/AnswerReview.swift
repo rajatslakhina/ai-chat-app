@@ -123,4 +123,6 @@ struct AnswerReview: Sendable, Equatable {
     var kernelNote: String?
     /// Set when what the answer says about a service's `pid:`, `ipc:`, `uts:` or `cgroup:` does not hold.
     var namespaceNote: String?
+    /// Set when what the answer says about a service's `post_start` or `pre_stop` hooks does not hold.
+    var hookNote: String?
 }

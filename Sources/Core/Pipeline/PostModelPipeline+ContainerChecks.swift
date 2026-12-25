@@ -33,6 +33,7 @@ extension PostModelPipeline {
         let loggingChecked = await checkLogging(resourcesChecked, messages: messages, trace: &trace)
         let hardeningChecked = await checkHardening(loggingChecked, messages: messages, trace: &trace)
         let kernelChecked = await checkKernel(hardeningChecked, messages: messages, trace: &trace)
-        return await checkNamespaces(kernelChecked, messages: messages, trace: &trace)
+        let namespaceChecked = await checkNamespaces(kernelChecked, messages: messages, trace: &trace)
+        return await checkHooks(namespaceChecked, messages: messages, trace: &trace)
     }
 }
